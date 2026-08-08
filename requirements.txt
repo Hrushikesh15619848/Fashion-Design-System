@@ -7,8 +7,7 @@ Django==4.2.30
 django-redis==5.4.0
 djangorestframework==3.15.2
 idna==3.18
-mysqlclient==2.2.8
-pillow==12.3.0
+pillow>=10.0.0
 pycparser==3.0
 PyMySQL==1.2.0
 python-dotenv==1.2.2
