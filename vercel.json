@@ -7,6 +7,10 @@
     ],
     "routes": [
         {
+            "src": "/media/(.*)",
+            "dest": "/shop/media/$1"
+        },
+        {
             "src": "/(.*)",
             "dest": "OnlineShopping/wsgi.py"
         }
