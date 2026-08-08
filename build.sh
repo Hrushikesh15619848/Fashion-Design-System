@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 echo "Building project for Vercel..."
 pip install -r requirements.txt
 echo "Running collectstatic..."
