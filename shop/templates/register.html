@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Register | Fashionista {% endblock %}
+
+{% block css %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-light);
+        position: relative;
+        overflow: hidden;
+        padding: 3rem 0;
+    }
+    
+    .auth-bg-shape {
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.15));
+        filter: blur(80px);
+        border-radius: 50%;
+        z-index: 1;
+        top: -10%;
+        right: -10%;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 600px;
+        z-index: 2;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .auth-title {
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 2rem;
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    .auth-label {
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .auth-input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        background: white;
+        transition: var(--transition-all);
+        font-size: 1rem;
+    }
+
+    .auth-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-auth {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        transition: var(--transition-all);
+        margin-top: 2rem;
+    }
+
+    .btn-auth:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+    }
+
+    .auth-links {
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        text-align: center;
+    }
+
+    .auth-links a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-all);
+    }
+
+    .auth-links a:hover {
+        color: var(--primary-hover);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="auth-container">
+    <div class="auth-bg-shape"></div>
+    
+    <div class="glass-panel auth-card">
+        <h2 class="auth-title">Create an Account</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="row g-3 mb-3">
+                <div class="col-md-12">
+                    <label class="auth-label">Full Name</label>
+                    <input type="text" class="auth-input" name="full_name" id="full_name" placeholder="Enter Full Name" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="auth-label">Email Address</label>
+                    <input type="email" class="auth-input" name="email" id="email" placeholder="Enter Email" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="auth-label">Contact Number</label>
+                    <input type="tel" class="auth-input" name="phone_number" id="phone_number" placeholder="Enter Phone" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-12">
+                    <label class="auth-label">Username</label>
+                    <input type="text" class="auth-input" name="username" id="username" placeholder="Choose a Username" required>
+                </div>
+            </div>
+            
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="auth-label">Password</label>
+                    <input type="password" class="auth-input" name="password1" id="password1" placeholder="Create Password" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="auth-label">Confirm Password</label>
+                    <input type="password" class="auth-input" name="password2" id="password2" placeholder="Confirm Password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-auth">Register Now</button>
+        </form>
+
+        <div class="auth-links">
+            Already have an account? <a href="/login/">Log In</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+    var showAlert = "{{ alert }}";
+    if (showAlert === "True") {
+        alert("Passwords do not match each other");
+        document.location = "/register/";
+    }
+</script>
+{% endblock %}

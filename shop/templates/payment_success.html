@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %} Payment Success | Fashionista {% endblock %}
+
+{% block body %}
+<div class="container text-center mt-5">
+    <div class="card p-5 border-success shadow-lg">
+        <i class="fa fa-check-circle text-success" style="font-size: 5rem;"></i>
+        <h1 class="mt-4">Payment Successful!</h1>
+        <p class="lead mt-3">Thank you for your purchase. Your payment was processed successfully.</p>
+        {% if order %}
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        {% endif %}
+        <div class="mt-4">
+            <a href="/dashboard/" class="btn btn-primary px-4 py-2 me-2">Go to Dashboard</a>
+            <a href="/" class="btn btn-outline-secondary px-4 py-2">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

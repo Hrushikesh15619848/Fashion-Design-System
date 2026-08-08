@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %} User Dashboard | Fashionista {% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body text-center p-4">
+                    <img src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=random" class="rounded-circle mb-3" width="100" alt="Avatar">
+                    <h5 class="card-title fw-bold">{{ request.user.customer.name }}</h5>
+                    <p class="text-muted">{{ request.user.email }}</p>
+                    <hr>
+                    <div class="list-group list-group-flush text-start">
+                        <a href="/dashboard/" class="list-group-item list-group-item-action active fw-bold border-0"><i class="fa fa-shopping-bag me-2"></i> My Orders</a>
+                        <a href="/change_password/" class="list-group-item list-group-item-action border-0"><i class="fa fa-key me-2"></i> Change Password</a>
+                        <a href="/logout/" class="list-group-item list-group-item-action text-danger border-0"><i class="fa fa-sign-out me-2"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-9">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <h3 class="fw-bold mb-4">Order History</h3>
+                
+                {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                <tr>
+                                    <td><strong>#{{ order.id }}</strong></td>
+                                    <td>{{ order.date_ordered|date:"M d, Y" }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if order.payment_status == 'Completed' %}success{% else %}warning{% endif %} rounded-pill">
+                                            {{ order.payment_status }}
+                                        </span>
+                                    </td>
+                                    <td><strong>₹{{ order.get_cart_total }}</strong></td>
+                                    <td>
+                                        <a href="/download-invoice/{{ order.id }}/" class="btn btn-sm btn-outline-primary" target="_blank">
+                                            <i class="fa fa-download"></i> Invoice
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fa fa-box-open text-muted mb-3" style="font-size: 3rem;"></i>
+                        <h5>No orders found</h5>
+                        <p class="text-muted">You haven't placed any orders yet.</p>
+                        <a href="/" class="btn btn-primary mt-2">Start Shopping</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

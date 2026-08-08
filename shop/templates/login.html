@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Login | Fashionista {% endblock %}
+
+{% block css %}
+<style>
+    .auth-container {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-light);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .auth-bg-shape {
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.15));
+        filter: blur(80px);
+        border-radius: 50%;
+        z-index: 1;
+        top: -10%;
+        left: -10%;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 420px;
+        z-index: 2;
+        padding: 3rem;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .auth-title {
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+
+    .auth-input-group {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .auth-input-group .fa {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+    }
+
+    .auth-input {
+        width: 100%;
+        padding: 0.8rem 1rem 0.8rem 3rem;
+        border-radius: 12px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        background: white;
+        transition: var(--transition-all);
+        font-size: 1rem;
+    }
+
+    .auth-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
+    .btn-auth {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border: none;
+        transition: var(--transition-all);
+        margin-top: 1rem;
+    }
+
+    .btn-auth:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+    }
+
+    .auth-links {
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+    }
+
+    .auth-links a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-all);
+    }
+
+    .auth-links a:hover {
+        color: var(--primary-hover);
+    }
+    
+    .alert-message {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="auth-container">
+    <div class="auth-bg-shape"></div>
+    
+    <div class="glass-panel auth-card">
+        <h2 class="auth-title">Welcome Back</h2>
+        
+        {% for message in messages %}
+            <div class="alert-message">{{message}}</div>
+        {% endfor %}
+
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="auth-input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" name="username" placeholder="Username" class="auth-input" required>
+            </div>
+            
+            <div class="auth-input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" class="auth-input" required>
+            </div>
+
+            <button type="submit" class="btn-auth">Log In</button>
+        </form>
+
+        <div class="auth-links">
+            Don't have an account? <a href="/register/">Sign Up</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+    var showAlert = "{{ alert }}";
+    if (showAlert === "True") {
+        alert("Username or Password is incorrect.");
+        document.location = "/login/";
+    }
+</script>
+{% endblock %}

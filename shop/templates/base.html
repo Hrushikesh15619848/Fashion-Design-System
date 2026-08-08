@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>{% block title %} {% endblock %}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary-color: #ec4899;
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition-all: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--shadow-lg);
+            border-radius: 16px;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+        }
+
+        /* Glassmorphism Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: #475569 !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .nav-link:hover {
+            color: #4f46e5 !important;
+            transform: translateY(-1px);
+        }
+
+        .box-element {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        /* Custom buttons */
+        .btn-custom {
+            background: linear-gradient(135deg, #4f46e5, #c026d3);
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-custom:hover {
+            opacity: 0.9;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        .cart-badge {
+            background: #ec4899;
+            color: white;
+            border-radius: 9999px;
+            padding: 0.25em 0.6em;
+            font-size: 0.75em;
+            font-weight: bold;
+            vertical-align: top;
+            margin-left: 2px;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem 1rem;
+        }
+        
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+            border-color: #4f46e5;
+        }
+    </style>
+    {% block css %}
+
+    {% endblock %}
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/">FASHIONISTA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                    </li>
+                    {% if request.user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard/">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/tracker/">Track Order</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/loggedin_contact/">Contact Us</a>
+                    </li>
+                    {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/contact/">Contact Us</a>
+                    </li>
+                    {% endif %}
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <form class="d-flex mb-0" method="POST" action="/search/"> {% csrf_token %}
+                        <input class="form-control me-2 rounded-pill px-3" type="search" name="search" placeholder="Search Product" aria-label="Search" style="width: 250px;">
+                        <button class="btn btn-secondary rounded-pill px-4" type="submit">Search</button>
+                    </form>
+                    
+                    <ul class="navbar-nav mb-0 align-items-center">
+                    {% if request.user.is_authenticated %}
+                        <li class="nav-item me-3">
+                            <a class="nav-link active d-flex align-items-center" href="/cart/">
+                                <i class="fa fa-shopping-cart" style="font-size: 1.2rem; color: #1e293b;"></i>
+                                <span id="cart-total" class="cart-badge">{{cartItems}}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active fw-bold" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #1e293b !important;">
+                                <i class="fa fa-user-circle me-1" style="font-size: 1.2rem;"></i> {{request.user}}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="/change_password/"><i class="fa fa-key me-2 text-muted"></i> Change Password</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="/logout/"><i class="fa fa-sign-out me-2"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/login/">Login</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-primary rounded-pill px-4" style="background: linear-gradient(135deg, #4f46e5, #ec4899); border: none;" href="/register/">Register</a>
+                        </li>
+                    {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% block body %}
+    {% endblock %}
+
+    <!-- Side Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="sideCartOffcanvas" aria-labelledby="sideCartLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="sideCartLabel"><i class="fa fa-shopping-cart text-primary me-2"></i> Cart Updated</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column text-center">
+            <div id="offcanvas-cart-success" class="mb-3 text-success" style="display: none;">
+                <i class="fa fa-check-circle" style="font-size: 3rem;"></i>
+                <h5 class="fw-bold text-dark mt-2">Item Added!</h5>
+            </div>
+            
+            <p class="text-muted mb-3">You have <strong id="offcanvas-cart-count" class="text-primary fs-5">0</strong> items in your cart.</p>
+            
+            <!-- Cart Items List Container -->
+            <div id="offcanvas-cart-items" class="w-100 text-start flex-grow-1 overflow-auto mb-3 px-2">
+                <!-- Items will be injected here via JS -->
+            </div>
+            
+            <div class="mt-auto w-100 pb-3 border-top pt-3">
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-bold text-muted">Subtotal:</span>
+                    <span id="offcanvas-cart-subtotal" class="fw-bold fs-5 text-dark">₹0</span>
+                </div>
+                <a href="{% url 'cart' %}" class="btn btn-primary w-100 mb-2 py-2 fw-bold rounded-pill shadow-sm" style="background: linear-gradient(135deg, #4f46e5, #ec4899); border: none;">Proceed to Checkout</a>
+                <button type="button" class="btn btn-light w-100 py-2 fw-bold rounded-pill text-muted border shadow-sm" data-bs-dismiss="offcanvas">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
+        crossorigin="anonymous"></script>
+
+    <script>
+        var user = '{{request.user}}'
+
+        function getToken(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = cookies[i].trim();
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        var csrftoken = getToken('csrftoken');
+
+        function getCookie(name) {
+            // Split cookie string and get all individual name=value pairs in an array
+            var cookieArr = document.cookie.split(";");
+
+            // Loop through the array elements
+            for (var i = 0; i < cookieArr.length; i++) {
+                var cookiePair = cookieArr[i].split("=");
+
+                /* Removing whitespace at the beginning of the cookie name
+                and compare it with the given string */
+                if (name == cookiePair[0].trim()) {
+                    // Decode the cookie value and return
+                    return decodeURIComponent(cookiePair[1]);
+                }
+            }
+
+            // Return null if not found
+            return null;
+        }
+        var cart = JSON.parse(getCookie('cart'))
+
+        if (cart == undefined) {
+            cart = {}
+            console.log('Cart Created!', cart)
+            document.cookie = 'cart=' + JSON.stringify(cart) + ";domain=;path=/"
+        }
+        console.log('Cart:', cart)
+
+        var updateBtns = document.getElementsByClassName('update-cart')
+
+        for (var i = 0; i < updateBtns.length; i++) {
+            updateBtns[i].addEventListener('click', function () {
+                var productID = this.dataset.product
+                var action = this.dataset.action
+                console.log('productId:', productID, 'action:', action)
+                console.log('USER:', user)
+                if (user == 'AnonymousUser') {
+                    addCookieItem(productID, action)
+                } else {
+                    updateUserOrder(productID, action)
+                }
+            })
+        }
+
+        function addCookieItem(productID, action) {
+            console.log('Not logged in')
+            if (action == 'add') {
+                if (cart[productID] == undefined) {
+                    cart[productID] = { 'quantity': 1 }
+                } else {
+                    cart[productID]['quantity'] += 1
+                }
+            }
+
+            if (action == 'remove') {
+                cart[productID]['quantity'] -= 1
+                if (cart[productID]['quantity'] <= 0) {
+                    console.log('Item should be deleted')
+                    delete cart[productID];
+                }
+            }
+            console.log('Cart:', cart)
+            document.cookie ='cart=' + JSON.stringify(cart) + ";domain=;path=/"
+            
+            // Update cart badge dynamically for anonymous user
+            var cartItemsCount = 0;
+            for (var item in cart) {
+                cartItemsCount += cart[item].quantity;
+            }
+            if (document.getElementById('cart-total')) {
+                // If it's formatted as " (X)", we should be careful. The span originally just had "{{cartItems}}"
+                document.getElementById('cart-total').innerText = cartItemsCount;
+            }
+
+            // Show offcanvas side cart if adding
+            if (action == 'add') {
+                if (document.getElementById('offcanvas-cart-count')) {
+                    document.getElementById('offcanvas-cart-count').innerText = cartItemsCount;
+                }
+                if (document.getElementById('offcanvas-cart-success')) {
+                    document.getElementById('offcanvas-cart-success').style.display = 'block';
+                }
+                var cartOffcanvas = new bootstrap.Offcanvas(document.getElementById('sideCartOffcanvas'));
+                cartOffcanvas.show();
+            }
+            
+            // If on cart page, reload for now to show price changes (complex to do without backend)
+            if (window.location.pathname == '/cart/') {
+                location.reload()
+            }
+        }
+
+        function updateUserOrder(productID, action) {
+            console.log('User is logged in, sending data...')
+            var url = '/update_item/'
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken,
+                },
+                body: JSON.stringify({ 'productID': productID, 'action': action })
+            })
+            .then((response) => {
+                return response.json()
+            })
+            .then((data) => {
+                console.log('data:', data)
+                
+                // Update cart badge
+                if (document.getElementById('cart-total')) {
+                    document.getElementById('cart-total').innerText = data.cartItems;
+                }
+
+                // Show offcanvas side cart if adding
+                if (action == 'add') {
+                    if (document.getElementById('offcanvas-cart-count')) {
+                        document.getElementById('offcanvas-cart-count').innerText = data.cartItems;
+                    }
+                    if (document.getElementById('offcanvas-cart-subtotal')) {
+                        document.getElementById('offcanvas-cart-subtotal').innerText = "₹" + data.cartTotal;
+                    }
+                    if (document.getElementById('offcanvas-cart-success')) {
+                        document.getElementById('offcanvas-cart-success').style.display = 'block';
+                    }
+                    
+                    // Render items list
+                    var itemsContainer = document.getElementById('offcanvas-cart-items');
+                    if (itemsContainer && data.items) {
+                        itemsContainer.innerHTML = ''; // clear
+                        data.items.forEach(function(item) {
+                            var imgHtml = item.image ? '<img src="' + item.image + '" class="rounded border" style="width: 50px; height: 50px; object-fit: cover;" alt="' + item.name + '">' : '<div class="rounded border bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;"><i class="fa fa-image text-muted"></i></div>';
+                            var html = `
+                                <div class="d-flex align-items-center mb-3 pb-2 border-bottom">
+                                    ${imgHtml}
+                                    <div class="ms-3 flex-grow-1">
+                                        <h6 class="mb-0 text-dark fw-bold" style="font-size: 0.9rem;">${item.name}</h6>
+                                        <small class="text-muted">Qty: ${item.quantity} × ₹${item.price}</small>
+                                    </div>
+                                    <div class="fw-bold text-primary">₹${item.total}</div>
+                                </div>
+                            `;
+                            itemsContainer.innerHTML += html;
+                        });
+                    }
+
+                    var cartOffcanvas = new bootstrap.Offcanvas(document.getElementById('sideCartOffcanvas'));
+                    cartOffcanvas.show();
+                }
+
+                // If we are on the cart page, update quantities and totals
+                if (window.location.pathname == '/cart/') {
+                    var qtyElem = document.getElementById('qty-' + productID);
+                    var itemTotalElem = document.getElementById('item-total-' + productID);
+                    var cartTotalItemsElem = document.getElementById('summary-total-items');
+                    var cartSubtotalElem = document.getElementById('summary-subtotal');
+                    var cartTotalElem = document.getElementById('summary-total');
+
+                    if (data.itemQuantity <= 0) {
+                        // Remove the item row if quantity is 0
+                        var itemRow = document.getElementById('cart-item-row-' + productID);
+                        if (itemRow) itemRow.remove();
+                        // If cart is empty now, we might just reload to show empty state
+                        if (data.cartItems == 0) location.reload();
+                    } else {
+                        if (qtyElem) qtyElem.innerText = data.itemQuantity;
+                        if (itemTotalElem) itemTotalElem.innerText = "₹" + data.itemTotal;
+                    }
+
+                    if (cartTotalItemsElem) cartTotalItemsElem.innerText = data.cartItems;
+                    if (cartSubtotalElem) cartSubtotalElem.innerText = "₹" + data.cartTotal;
+                    if (cartTotalElem) cartTotalElem.innerText = "₹" + data.cartTotal;
+                }
+            })
+        }
+
+    </script>
+    {% block js %}
+    {% endblock %}
+</body>
+
+</html>
