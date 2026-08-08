@@ -43,7 +43,3 @@ db.sqlite3-journal
 
 # Images and PDFs
 *.pdf
-*.jpeg
-*.jpg
-*.png
-*.webp
